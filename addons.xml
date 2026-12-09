@@ -13,7 +13,7 @@
       <platform>all</platform>
     </extension>
   </addon>
-  <addon id="script.velnora.wizard" name="Velnora Wizard" version="1.0.4" provider-name="Velnora">
+  <addon id="script.velnora.wizard" name="Velnora Wizard" version="1.0.5" provider-name="Velnora">
     <requires>
       <import addon="xbmc.python" version="3.0.0" />
     </requires>
