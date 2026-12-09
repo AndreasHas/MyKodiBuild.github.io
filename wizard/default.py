@@ -44,7 +44,7 @@ def install_build():
     try:
         request = urllib.request.Request(
             MANIFEST,
-            headers={"User-Agent": "Velnora-Wizard/1.0.6"}
+            headers={"User-Agent": "Velnora-Wizard/1.0.7"}
         )
 
         with urllib.request.urlopen(request, timeout=60) as response:
@@ -61,7 +61,7 @@ def install_build():
 
         request = urllib.request.Request(
             url,
-            headers={"User-Agent": "Velnora-Wizard/1.0.6"}
+            headers={"User-Agent": "Velnora-Wizard/1.0.7"}
         )
 
         with urllib.request.urlopen(request, timeout=120) as response:
@@ -153,84 +153,58 @@ def install_build():
     config_file = work / "install.json"
     config_file.write_text(json.dumps(config), encoding="utf-8")
 
-    installer = work / "install.ps1"
-
-    installer.write_text(r'''
-param([string]$Config)
-
-$ErrorActionPreference = "Stop"
-$c = Get-Content -LiteralPath $Config -Raw | ConvertFrom-Json
-$log = Join-Path $c.work "installation.log"
-
-try {
-    "Installer started" | Set-Content -LiteralPath $log
-    Wait-Process -Id $c.pid -Timeout 180 -ErrorAction SilentlyContinue
-
-    if (Get-Process -Id $c.pid -ErrorAction SilentlyContinue) {
-        throw "Kodi is still running."
-    }
-
-    $backup = $c.home.TrimEnd('\') + "-backup-" + (Get-Date -Format "yyyyMMdd-HHmmss")
-
-    $parent = Split-Path -Parent $c.home
-    $prepared = Join-Path $parent ("Velnora-new-" + [guid]::NewGuid())
-
-    New-Item -ItemType Directory -Path $prepared | Out-Null
-
-    Get-ChildItem -LiteralPath $c.source -Force | ForEach-Object {
-        Copy-Item -LiteralPath $_.FullName -Destination $prepared -Recurse -Force
-    }
-
-    if (!(Test-Path (Join-Path $prepared "addons")) -or
-        !(Test-Path (Join-Path $prepared "userdata"))) {
-        throw "Prepared build is incomplete."
-    }
-
-    Move-Item -LiteralPath $c.home -Destination $backup
-
-    try {
-        Move-Item -LiteralPath $prepared -Destination $c.home
-    }
-    catch {
-        Move-Item -LiteralPath $backup -Destination $c.home
-        throw
-    }
-
-    "Installation successful. Backup: $backup" |
-        Set-Content -LiteralPath $log
-
-    Add-Type -AssemblyName System.Windows.Forms
-    [System.Windows.Forms.MessageBox]::Show(
-        "Velnora installed successfully. You can now open Kodi.",
-        "Velnora"
-    )
-}
-catch {
-    $_.ToString() | Set-Content -LiteralPath $log
-
-    Add-Type -AssemblyName System.Windows.Forms
-    [System.Windows.Forms.MessageBox]::Show(
-        $_.ToString(),
-        "Velnora installation failed"
-    )
-}
-''', encoding="utf-8")
-
+    installer = work / "install.cmd"
     launch_log = Path(os.environ["LOCALAPPDATA"]) / "Velnora-install.log"
-    powershell = Path(os.environ["SystemRoot"]) / "System32" / "WindowsPowerShell" / "v1.0" / "powershell.exe"
+    backup = home.with_name(home.name + "-backup-" + work.name)
+    prepared = home.with_name("Velnora-new-" + work.name)
+    installer.write_text(r'''@echo off
+setlocal DisableDelayedExpansion
+echo Installer started
+:wait
+tasklist /FI "PID eq %VELNORA_PID%" /NH | findstr /R /C:"[ ]%VELNORA_PID%[ ]" >nul
+if errorlevel 1 goto prepare
+timeout /t 2 /nobreak >nul
+goto wait
+:prepare
+robocopy "%VELNORA_SOURCE%" "%VELNORA_PREPARED%" /E /COPY:DAT /DCOPY:DAT /R:2 /W:2 /XJ
+if errorlevel 8 goto failed
+if not exist "%VELNORA_PREPARED%\addons\" goto failed
+if not exist "%VELNORA_PREPARED%\userdata\" goto failed
+move "%VELNORA_HOME%" "%VELNORA_BACKUP%"
+if errorlevel 1 goto failed
+move "%VELNORA_PREPARED%" "%VELNORA_HOME%"
+if errorlevel 1 goto rollback
+echo Installation successful
+echo Velnora installed successfully. You can now reopen Kodi.
+pause
+exit /b 0
+:rollback
+move "%VELNORA_BACKUP%" "%VELNORA_HOME%"
+:failed
+echo Installation failed. See Velnora-install.log.
+pause
+exit /b 1
+''', encoding="ascii")
+    env = os.environ.copy()
+    env.update({
+        "VELNORA_PID": str(os.getpid()),
+        "VELNORA_SOURCE": str(root),
+        "VELNORA_PREPARED": str(prepared),
+        "VELNORA_HOME": str(home),
+        "VELNORA_BACKUP": str(backup)
+    })
     with launch_log.open("w", encoding="utf-8") as output:
-        output.write("Starting installer: " + str(installer) + "\n")
+        output.write("Starting batch installer 1.0.7\n")
         output.flush()
         process = subprocess.Popen(
-            [str(powershell), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(installer),
-             "-Config", str(config_file)],
-            cwd=str(work), stdout=output, stderr=subprocess.STDOUT,
-            creationflags=0x00000010 | 0x01000000
+            [os.environ["ComSpec"], "/d", "/c", str(installer)],
+            cwd=str(work), env=env, stdout=output,
+            stderr=subprocess.STDOUT, creationflags=0x00000010
         )
     xbmc.sleep(1500)
     if process.poll() is not None:
         raise RuntimeError("Installer exited early. See " + str(launch_log))
-    dialog.ok("Velnora", "Kodi will close. Wait for the Windows success message before reopening Kodi.")
+    dialog.ok("Velnora", "Kodi will close. Check Velnora-install.log for Installation successful before reopening Kodi.")
     xbmc.executebuiltin("Quit")
 
 
