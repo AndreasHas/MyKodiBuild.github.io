@@ -44,7 +44,7 @@ def install_build():
     try:
         request = urllib.request.Request(
             MANIFEST,
-            headers={"User-Agent": "Velnora-Wizard/1.0.5"}
+            headers={"User-Agent": "Velnora-Wizard/1.0.6"}
         )
 
         with urllib.request.urlopen(request, timeout=60) as response:
@@ -61,7 +61,7 @@ def install_build():
 
         request = urllib.request.Request(
             url,
-            headers={"User-Agent": "Velnora-Wizard/1.0.5"}
+            headers={"User-Agent": "Velnora-Wizard/1.0.6"}
         )
 
         with urllib.request.urlopen(request, timeout=120) as response:
@@ -222,7 +222,7 @@ catch {
         output.write("Starting installer: " + str(installer) + "\n")
         output.flush()
         process = subprocess.Popen(
-            [str(powershell), "-NoProfile", "-File", str(installer),
+            [str(powershell), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(installer),
              "-Config", str(config_file)],
             cwd=str(work), stdout=output, stderr=subprocess.STDOUT,
             creationflags=0x00000010 | 0x01000000
