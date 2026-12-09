@@ -44,7 +44,7 @@ def install_build():
     try:
         request = urllib.request.Request(
             MANIFEST,
-            headers={"User-Agent": "Velnora-Wizard/1.0.3"}
+            headers={"User-Agent": "Velnora-Wizard/1.0.4"}
         )
 
         with urllib.request.urlopen(request, timeout=60) as response:
@@ -61,7 +61,7 @@ def install_build():
 
         request = urllib.request.Request(
             url,
-            headers={"User-Agent": "Velnora-Wizard/1.0.3"}
+            headers={"User-Agent": "Velnora-Wizard/1.0.4"}
         )
 
         with urllib.request.urlopen(request, timeout=120) as response:
@@ -103,7 +103,9 @@ def install_build():
 
                 target = (staging / member.filename).resolve()
 
-                if not target.is_relative_to(staging.resolve()):
+                try:
+                    target.relative_to(staging.resolve())
+                except ValueError:
                     raise RuntimeError("Unsafe ZIP path.")
 
                 z.extract(member, staging)
