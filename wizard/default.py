@@ -28,7 +28,7 @@ def install_build():
     if not dialog.yesno(
         "Velnora - Fresh Install",
         "Replace your existing Kodi build?\n"
-        "A rollback backup will be retained."
+        "Your previous data will be backed up."
     ):
         return
 
@@ -44,7 +44,7 @@ def install_build():
     try:
         request = urllib.request.Request(
             MANIFEST,
-            headers={"User-Agent": "Velnora-Wizard/1.4.0"}
+            headers={"User-Agent": "Velnora-Wizard/1.0.7"}
         )
 
         with urllib.request.urlopen(request, timeout=60) as response:
@@ -61,7 +61,7 @@ def install_build():
 
         request = urllib.request.Request(
             url,
-            headers={"User-Agent": "Velnora-Wizard/1.4.0"}
+            headers={"User-Agent": "Velnora-Wizard/1.0.7"}
         )
 
         with urllib.request.urlopen(request, timeout=120) as response:
@@ -130,43 +130,6 @@ def install_build():
         if root is None:
             raise RuntimeError("Build folders not found.")
 
-        import xml.etree.ElementTree as ET
-        import sqlite3
-        skin_id = "skin.velnora.desktop"
-        native = root / "addons" / skin_id
-        if native.exists():
-            shutil.rmtree(native)
-        skin_zip = work / "skin.zip"
-        urllib.request.urlretrieve("https://raw.githubusercontent.com/AndreasHas/MyKodiBuild.github.io/main/skin.velnora.desktop/skin.velnora.desktop-1.0.0.zip", skin_zip)
-        with zipfile.ZipFile(skin_zip) as z:
-            for member in z.infolist():
-                dest = (root / "addons" / member.filename).resolve()
-                dest.relative_to((root / "addons" / skin_id).resolve())
-                z.extract(member, root / "addons")
-        meta = ET.parse(native / "addon.xml").getroot()
-        if meta.get("id") != skin_id or meta.find("extension[@point='xbmc.gui.skin']") is None:
-            raise RuntimeError("Invalid native skin")
-        gui = root / "userdata" / "guisettings.xml"
-        gt = ET.parse(gui)
-        for key,value in (("lookandfeel.skin",skin_id),("lookandfeel.startupwindow","10000")):
-            setting = gt.getroot().find(".//setting[@id='"+key+"']")
-            if setting is None:
-                setting = ET.SubElement(gt.getroot(),"setting",id=key)
-            setting.attrib.pop("default",None)
-            setting.text = value
-        gt.write(gui,encoding="utf-8",xml_declaration=True)
-        old_id = "plugin.video.kodidesktop"
-        original = root / "addons" / old_id
-        if original.exists():
-            shutil.rmtree(original)
-        db = root / "userdata" / "Database" / "Addons33.db"
-        if db.is_file():
-            with sqlite3.connect(str(db)) as conn:
-                for aid in (skin_id,):
-                    conn.execute("INSERT OR IGNORE INTO installed (addonID, enabled) VALUES (?, 1)",(aid,))
-                    conn.execute("UPDATE installed SET enabled=1 WHERE addonID=?",(aid,))
-                conn.execute("UPDATE installed SET enabled=0 WHERE addonID=?",(old_id,))
-
         progress.update(100, "Build verified.")
 
     finally:
@@ -211,9 +174,6 @@ move "%VELNORA_HOME%" "%VELNORA_BACKUP%"
 if errorlevel 1 goto failed
 move "%VELNORA_PREPARED%" "%VELNORA_HOME%"
 if errorlevel 1 goto rollback
-if not exist "%VELNORA_HOME%\addons\skin.velnora.desktop\addon.xml" goto failed
-echo Retaining rollback backup.
-if exist "%VELNORA_BACKUP%" echo WARNING: Old backup could not be fully removed.
 echo Installation successful
 echo Velnora installed successfully. You can now reopen Kodi.
 pause
@@ -234,7 +194,7 @@ exit /b 1
         "VELNORA_BACKUP": str(backup)
     })
     with launch_log.open("w", encoding="utf-8") as output:
-        output.write("Starting batch installer 1.4.0\n")
+        output.write("Starting batch installer 1.0.7\n")
         output.flush()
         process = subprocess.Popen(
             [os.environ["ComSpec"], "/d", "/c", str(installer)],

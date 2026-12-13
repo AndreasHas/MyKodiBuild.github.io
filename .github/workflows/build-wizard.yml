@@ -7,7 +7,6 @@ on:
       - main
     paths:
       - 'wizard/**'
-      - 'skin-build.py'
       - '.github/workflows/build-wizard.yml'
 
 permissions:
@@ -93,14 +92,11 @@ jobs:
           print(f"Created {package}")
           PY
 
-      - name: Package native skin
-        run: python skin-build.py
-
       - name: Publish wizard
         run: |
           git config user.name "Velnora Builder"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add skin.velnora.desktop/ script.velnora.wizard/ addons.xml addons.xml.md5
+          git add script.velnora.wizard/ addons.xml addons.xml.md5
 
           if git diff --cached --quiet; then
             echo "No changes needed"
