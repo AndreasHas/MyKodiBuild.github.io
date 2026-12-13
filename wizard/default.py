@@ -44,7 +44,7 @@ def install_build():
     try:
         request = urllib.request.Request(
             MANIFEST,
-            headers={"User-Agent": "Velnora-Wizard/1.0.8"}
+            headers={"User-Agent": "Velnora-Wizard/1.0.9"}
         )
 
         with urllib.request.urlopen(request, timeout=60) as response:
@@ -61,7 +61,7 @@ def install_build():
 
         request = urllib.request.Request(
             url,
-            headers={"User-Agent": "Velnora-Wizard/1.0.8"}
+            headers={"User-Agent": "Velnora-Wizard/1.0.9"}
         )
 
         with urllib.request.urlopen(request, timeout=120) as response:
@@ -151,6 +151,28 @@ def install_build():
         s = defaults.read_text(encoding="utf-8")
         s = s.replace('default="Ubuntu"', 'default="Dunkel"').replace('default="false"', 'default="true"')
         defaults.write_text(s, encoding="utf-8")
+        # Focus a real taskbar button before the dynamic desktop panel is populated.
+        import re
+        import xml.etree.ElementTree as ET
+        for layout in (target / "resources" / "skins" / "Default" / "1080i").glob("*.xml"):
+            tree = ET.parse(layout)
+            default = tree.getroot().find("defaultcontrol")
+            if default is None:
+                continue
+            controls = tree.getroot().find("controls")
+            if controls is None:
+                continue
+            buttons = [c.get("id") for c in controls.findall("control")
+                       if c.get("type") == "button" and c.get("id")]
+            if default.text == "100" and buttons:
+                original = layout.read_text(encoding="utf-8")
+                original = re.sub(r'(<defaultcontrol[^>]*>)100(</defaultcontrol>)',
+                                  lambda m: m.group(1) + buttons[0] + m.group(2), original)
+                layout.write_text(original, encoding="utf-8")
+        service = target / "service.py"
+        service_text = service.read_text(encoding="utf-8")
+        service_text = re.sub(r'(?m)^DELAY\s*=\s*\d+', 'DELAY = 10', service_text)
+        service.write_text(service_text, encoding="utf-8")
         # Enable the desktop in the staged Kodi addon database, if present.
         import sqlite3
         db = root / "userdata" / "Database" / "Addons33.db"
@@ -228,7 +250,7 @@ exit /b 1
         "VELNORA_BACKUP": str(backup)
     })
     with launch_log.open("w", encoding="utf-8") as output:
-        output.write("Starting batch installer 1.0.8\n")
+        output.write("Starting batch installer 1.0.9\n")
         output.flush()
         process = subprocess.Popen(
             [os.environ["ComSpec"], "/d", "/c", str(installer)],
