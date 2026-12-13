@@ -44,7 +44,7 @@ def install_build():
     try:
         request = urllib.request.Request(
             MANIFEST,
-            headers={"User-Agent": "Velnora-Wizard/1.0.9"}
+            headers={"User-Agent": "Velnora-Wizard/1.1.0"}
         )
 
         with urllib.request.urlopen(request, timeout=60) as response:
@@ -61,7 +61,7 @@ def install_build():
 
         request = urllib.request.Request(
             url,
-            headers={"User-Agent": "Velnora-Wizard/1.0.9"}
+            headers={"User-Agent": "Velnora-Wizard/1.1.0"}
         )
 
         with urllib.request.urlopen(request, timeout=120) as response:
@@ -173,6 +173,44 @@ def install_build():
         service_text = service.read_text(encoding="utf-8")
         service_text = re.sub(r'(?m)^DELAY\s*=\s*\d+', 'DELAY = 10', service_text)
         service.write_text(service_text, encoding="utf-8")
+        # Hide the legacy home menu while retaining a recovery and exit route.
+        skin_home = root / "addons" / "skin.aeon.nox.silvo" / "16x9" / "Home.xml"
+        if not skin_home.is_file():
+            raise RuntimeError("Expected base skin home not found.")
+        skin_home.write_text("""<window id="10000">
+    <defaultcontrol always="true">9001</defaultcontrol>
+    <controls>
+        <control type="label" id="9002">
+            <left>0</left><top>440</top><width>1920</width><height>80</height>
+            <align>center</align><font>font30</font><label>VELNORA</label>
+        </control>
+        <control type="button" id="9001">
+            <left>710</left><top>540</top><width>500</width><height>80</height>
+            <label>Open Velnora Desktop</label>
+            <onclick>RunPlugin(plugin://plugin.video.kodidesktop/)</onclick>
+            <onup>9003</onup><ondown>9003</ondown>
+        </control>
+        <control type="button" id="9003">
+            <left>710</left><top>630</top><width>500</width><height>80</height>
+            <label>Exit Kodi</label><onclick>Quit</onclick>
+            <onup>9001</onup><ondown>9001</ondown>
+        </control>
+    </controls>
+</window>""", encoding="utf-8")
+        service.write_text("""import xbmc
+import xbmcgui
+
+monitor = xbmc.Monitor()
+while not monitor.abortRequested():
+    if (xbmcgui.getCurrentWindowId() == 10000
+            and not xbmc.getCondVisibility('System.HasActiveModalDialog')
+            and not xbmc.Player().isPlaying()):
+        xbmc.executebuiltin('RunPlugin(plugin://plugin.video.kodidesktop/?autostart=1)')
+        if monitor.waitForAbort(3):
+            break
+    if monitor.waitForAbort(0.25):
+        break
+""", encoding="utf-8")
         # Enable the desktop in the staged Kodi addon database, if present.
         import sqlite3
         db = root / "userdata" / "Database" / "Addons33.db"
@@ -250,7 +288,7 @@ exit /b 1
         "VELNORA_BACKUP": str(backup)
     })
     with launch_log.open("w", encoding="utf-8") as output:
-        output.write("Starting batch installer 1.0.9\n")
+        output.write("Starting batch installer 1.1.0\n")
         output.flush()
         process = subprocess.Popen(
             [os.environ["ComSpec"], "/d", "/c", str(installer)],
