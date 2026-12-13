@@ -28,7 +28,7 @@ def install_build():
     if not dialog.yesno(
         "Velnora - Fresh Install",
         "Replace your existing Kodi build?\n"
-        "Your previous data will be backed up."
+        "Your previous local build will be deleted after replacement."
     ):
         return
 
@@ -44,7 +44,7 @@ def install_build():
     try:
         request = urllib.request.Request(
             MANIFEST,
-            headers={"User-Agent": "Velnora-Wizard/1.0.7"}
+            headers={"User-Agent": "Velnora-Wizard/1.0.8"}
         )
 
         with urllib.request.urlopen(request, timeout=60) as response:
@@ -61,7 +61,7 @@ def install_build():
 
         request = urllib.request.Request(
             url,
-            headers={"User-Agent": "Velnora-Wizard/1.0.7"}
+            headers={"User-Agent": "Velnora-Wizard/1.0.8"}
         )
 
         with urllib.request.urlopen(request, timeout=120) as response:
@@ -130,6 +130,37 @@ def install_build():
         if root is None:
             raise RuntimeError("Build folders not found.")
 
+        # Test migration: copy only the explicitly selected desktop addon.
+        desktop_id = "plugin.video.kodidesktop"
+        desktop = home / "addons" / desktop_id
+        if not (desktop / "addon.xml").is_file():
+            raise RuntimeError("Install Kodi Desktop before running this test wizard.")
+        target = root / "addons" / desktop_id
+        if target.exists():
+            shutil.rmtree(target)
+        shutil.copytree(desktop, target, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        settings = root / "userdata" / "addon_data" / desktop_id
+        if settings.exists():
+            shutil.rmtree(settings)
+        settings.mkdir(parents=True)
+        (settings / "settings.xml").write_text(
+            '<settings version="2"><setting id="desk_style">Dunkel</setting>'
+            '<setting id="kfe_autostart">true</setting></settings>', encoding="utf-8")
+        # Set the defaults as well, so startup works with a fresh profile.
+        defaults = target / "resources" / "settings.xml"
+        s = defaults.read_text(encoding="utf-8")
+        s = s.replace('default="Ubuntu"', 'default="Dunkel"').replace('default="false"', 'default="true"')
+        defaults.write_text(s, encoding="utf-8")
+        # Enable the desktop in the staged Kodi addon database, if present.
+        import sqlite3
+        db = root / "userdata" / "Database" / "Addons33.db"
+        if db.is_file():
+            with sqlite3.connect(str(db)) as conn:
+                cols = {r[1] for r in conn.execute("PRAGMA table_info(installed)")}
+                if {"addonID", "enabled"}.issubset(cols):
+                    conn.execute("INSERT OR IGNORE INTO installed (addonID, enabled) VALUES (?, 1)", (desktop_id,))
+                    conn.execute("UPDATE installed SET enabled=1 WHERE addonID=?", (desktop_id,))
+
         progress.update(100, "Build verified.")
 
     finally:
@@ -174,6 +205,9 @@ move "%VELNORA_HOME%" "%VELNORA_BACKUP%"
 if errorlevel 1 goto failed
 move "%VELNORA_PREPARED%" "%VELNORA_HOME%"
 if errorlevel 1 goto rollback
+if not exist "%VELNORA_HOME%\addons\plugin.video.kodidesktop\addon.xml" goto failed
+rmdir /s /q "%VELNORA_BACKUP%"
+if exist "%VELNORA_BACKUP%" echo WARNING: Old backup could not be fully removed.
 echo Installation successful
 echo Velnora installed successfully. You can now reopen Kodi.
 pause
@@ -194,7 +228,7 @@ exit /b 1
         "VELNORA_BACKUP": str(backup)
     })
     with launch_log.open("w", encoding="utf-8") as output:
-        output.write("Starting batch installer 1.0.7\n")
+        output.write("Starting batch installer 1.0.8\n")
         output.flush()
         process = subprocess.Popen(
             [os.environ["ComSpec"], "/d", "/c", str(installer)],
