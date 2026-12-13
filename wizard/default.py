@@ -44,7 +44,7 @@ def install_build():
     try:
         request = urllib.request.Request(
             MANIFEST,
-            headers={"User-Agent": "Velnora-Wizard/1.2.0"}
+            headers={"User-Agent": "Velnora-Wizard/1.2.1"}
         )
 
         with urllib.request.urlopen(request, timeout=60) as response:
@@ -61,7 +61,7 @@ def install_build():
 
         request = urllib.request.Request(
             url,
-            headers={"User-Agent": "Velnora-Wizard/1.2.0"}
+            headers={"User-Agent": "Velnora-Wizard/1.2.1"}
         )
 
         with urllib.request.urlopen(request, timeout=120) as response:
@@ -176,11 +176,17 @@ def install_build():
                 if texture.tag == "label" and texture.text == "$INFO[Window.Property(desk.status)]":
                     texture.text = "VELNORA"
         shutil.copytree(assets / "media", skin / "media" / "velnora-desktop", dirs_exist_ok=True)
-        tree.write(skin / "16x9" / "Home.xml", encoding="utf-8", xml_declaration=True)
+        native = root / "addons" / "skin.velnora.desktop"
+        shutil.copytree(skin, native, dirs_exist_ok=True)
+        meta = ET.parse(native / "addon.xml")
+        meta.getroot().set("id", "skin.velnora.desktop")
+        meta.getroot().set("name", "Velnora Desktop")
+        meta.write(native / "addon.xml", encoding="utf-8", xml_declaration=True)
+        tree.write(native / "16x9" / "Home.xml", encoding="utf-8", xml_declaration=True)
         # Explicitly select the native home skin and disable any old overlay.
         gui = root / "userdata" / "guisettings.xml"
         gt = ET.parse(gui)
-        for key, value in (("lookandfeel.skin", "skin.aeon.nox.silvo"), ("lookandfeel.startupwindow", "10000")):
+        for key, value in (("lookandfeel.skin", "skin.velnora.desktop"), ("lookandfeel.startupwindow", "10000")):
             setting = gt.getroot().find(".//setting[@id='" + key + "']")
             if setting is None:
                 setting = ET.SubElement(gt.getroot(), "setting", id=key)
@@ -194,7 +200,8 @@ def install_build():
         db = root / "userdata" / "Database" / "Addons33.db"
         if db.is_file():
             with sqlite3.connect(str(db)) as conn:
-                conn.execute("UPDATE installed SET enabled=1 WHERE addonID=?", ("skin.aeon.nox.silvo",))
+                conn.execute("INSERT OR IGNORE INTO installed (addonID, enabled) VALUES (?, 1)", ("skin.velnora.desktop",))
+                conn.execute("UPDATE installed SET enabled=1 WHERE addonID=?", ("skin.velnora.desktop",))
                 conn.execute("UPDATE installed SET enabled=0 WHERE addonID=?", ("plugin.video.kodidesktop",))
 
         progress.update(100, "Build verified.")
@@ -241,8 +248,8 @@ move "%VELNORA_HOME%" "%VELNORA_BACKUP%"
 if errorlevel 1 goto failed
 move "%VELNORA_PREPARED%" "%VELNORA_HOME%"
 if errorlevel 1 goto rollback
-if not exist "%VELNORA_HOME%\addons\skin.aeon.nox.silvo\16x9\Home.xml" goto failed
-rmdir /s /q "%VELNORA_BACKUP%"
+if not exist "%VELNORA_HOME%\addons\skin.velnora.desktop\16x9\Home.xml" goto failed
+echo Retaining rollback backup.
 if exist "%VELNORA_BACKUP%" echo WARNING: Old backup could not be fully removed.
 echo Installation successful
 echo Velnora installed successfully. You can now reopen Kodi.
@@ -264,7 +271,7 @@ exit /b 1
         "VELNORA_BACKUP": str(backup)
     })
     with launch_log.open("w", encoding="utf-8") as output:
-        output.write("Starting batch installer 1.2.0\n")
+        output.write("Starting batch installer 1.2.1\n")
         output.flush()
         process = subprocess.Popen(
             [os.environ["ComSpec"], "/d", "/c", str(installer)],
