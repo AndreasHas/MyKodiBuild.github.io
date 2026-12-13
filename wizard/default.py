@@ -28,7 +28,7 @@ def install_build():
     if not dialog.yesno(
         "Velnora - Fresh Install",
         "Replace your existing Kodi build?\n"
-        "Your previous local build will be deleted after replacement."
+        "A rollback backup will be retained."
     ):
         return
 
@@ -44,7 +44,7 @@ def install_build():
     try:
         request = urllib.request.Request(
             MANIFEST,
-            headers={"User-Agent": "Velnora-Wizard/1.2.2"}
+            headers={"User-Agent": "Velnora-Wizard/1.3.0"}
         )
 
         with urllib.request.urlopen(request, timeout=60) as response:
@@ -61,7 +61,7 @@ def install_build():
 
         request = urllib.request.Request(
             url,
-            headers={"User-Agent": "Velnora-Wizard/1.2.2"}
+            headers={"User-Agent": "Velnora-Wizard/1.3.0"}
         )
 
         with urllib.request.urlopen(request, timeout=120) as response:
@@ -130,42 +130,71 @@ def install_build():
         if root is None:
             raise RuntimeError("Build folders not found.")
 
-        # Preserve the complete desktop add-on under our own identity.
+        # Install independent desktop and a native home with matching navigation.
         import xml.etree.ElementTree as ET
         import sqlite3
-        old_id = "plugin.video.kodidesktop"
+        base = "https://raw.githubusercontent.com/AndreasHas/MyKodiBuild.github.io/main/"
         new_id = "plugin.video.velnoradesktop"
-        source = home / "addons" / old_id
-        if not (source / "addon.xml").is_file():
-            source = home / "addons" / new_id
-        if not (source / "addon.xml").is_file():
-            raise RuntimeError("The original Kodi Desktop add-on must be installed for this migration.")
         target = root / "addons" / new_id
         if target.exists():
             shutil.rmtree(target)
-        shutil.copytree(source, target, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-        for path in target.rglob("*"):
-            if path.is_file() and path.suffix in (".py", ".xml", ".json"):
-                data = path.read_text(encoding="utf-8")
-                path.write_text(data.replace(old_id, new_id), encoding="utf-8")
-        meta = ET.parse(target / "addon.xml")
-        meta.getroot().set("id", new_id)
+        target.mkdir()
+        for filename in ("addon.xml", "default.py"):
+            with urllib.request.urlopen(base + "desktop/" + filename, timeout=60) as response:
+                (target / filename).write_bytes(response.read())
+        compile((target / "default.py").read_text(encoding="utf-8"), "default.py", "exec")
+        skin_id = "skin.velnora.desktop"
+        native = root / "addons" / skin_id
+        if native.exists():
+            shutil.rmtree(native)
+        shutil.copytree(root / "addons" / "skin.aeon.nox.silvo", native)
+        meta = ET.parse(native / "addon.xml")
+        meta.getroot().set("id", skin_id)
         meta.getroot().set("name", "Velnora Desktop")
-        meta.write(target / "addon.xml", encoding="utf-8", xml_declaration=True)
-        defaults = target / "resources" / "settings.xml"
-        defaults.write_text(defaults.read_text(encoding="utf-8").replace('default="Ubuntu"', 'default="Dunkel"').replace('default="false"', 'default="true"'), encoding="utf-8")
-        profile = root / "userdata" / "addon_data" / new_id
-        profile.mkdir(parents=True, exist_ok=True)
-        (profile / "settings.xml").write_text('<settings version="2"><setting id="desk_style">Dunkel</setting><setting id="kfe_autostart">true</setting></settings>', encoding="utf-8")
+        meta.write(native / "addon.xml", encoding="utf-8", xml_declaration=True)
+        window = ET.Element("window", id="10000")
+        ET.SubElement(window, "defaultcontrol", always="true").text = "9100"
+        controls = ET.SubElement(window, "controls")
+        def control(kind, cid, fields):
+            c = ET.SubElement(controls, "control", type=kind, id=str(cid))
+            for key, value in fields.items():
+                ET.SubElement(c, key).text = str(value)
+            return c
+        control("image", 9000, {"left":0,"top":0,"width":1920,"height":1080,"texture":"white.png","colordiffuse":"FF090B15"})
+        control("label", 9001, {"left":110,"top":65,"width":1700,"height":90,"font":"font30","textcolor":"FF43E8DA","label":"VELNORA / DESKTOP"})
+        entries = [
+            ("LIVE TV","ActivateWindow(TVChannels)"),
+            ("MOVIES","ActivateWindow(Videos,MovieTitles,return)"),
+            ("SERIES","ActivateWindow(Videos,TVShowTitles,return)"),
+            ("VIDEO ADD-ONS","ActivateWindow(Videos,addons://sources/video/,return)"),
+            ("FAVOURITES","ActivateWindow(Favourites)"),
+            ("MUSIC","ActivateWindow(Music)"),
+            ("SETTINGS","ActivateWindow(Settings)"),
+            ("EXIT KODI","Quit"),
+        ]
+        for i,(label,action) in enumerate(entries):
+            control("button",9100+i,{"left":110+(i%4)*440,"top":250+(i//4)*300,"width":390,"height":230,"font":"font30","label":label,"align":"center","aligny":"center","texturefocus":"white.png","texturenofocus":"white.png","colordiffuse":"FF42365F","textcolor":"FFFFFFFF","focusedcolor":"FF43E8DA","onclick":action,"onleft":9100+(i//4)*4+(i-1)%4,"onright":9100+(i//4)*4+(i+1)%4,"onup":9100+(i+4)%8,"ondown":9100+(i+4)%8})
+        ET.ElementTree(window).write(native / "16x9" / "Home.xml", encoding="utf-8", xml_declaration=True)
+        gui = root / "userdata" / "guisettings.xml"
+        gt = ET.parse(gui)
+        for key,value in (("lookandfeel.skin",skin_id),("lookandfeel.startupwindow","10000")):
+            setting = gt.getroot().find(".//setting[@id='"+key+"']")
+            if setting is None:
+                setting = ET.SubElement(gt.getroot(),"setting",id=key)
+            setting.attrib.pop("default",None)
+            setting.text = value
+        gt.write(gui,encoding="utf-8",xml_declaration=True)
+        old_id = "plugin.video.kodidesktop"
         original = root / "addons" / old_id
         if original.exists():
             shutil.rmtree(original)
         db = root / "userdata" / "Database" / "Addons33.db"
         if db.is_file():
             with sqlite3.connect(str(db)) as conn:
-                conn.execute("INSERT OR IGNORE INTO installed (addonID, enabled) VALUES (?, 1)", (new_id,))
-                conn.execute("UPDATE installed SET enabled=1 WHERE addonID=?", (new_id,))
-                conn.execute("UPDATE installed SET enabled=0 WHERE addonID=?", (old_id,))
+                for aid in (new_id,skin_id):
+                    conn.execute("INSERT OR IGNORE INTO installed (addonID, enabled) VALUES (?, 1)",(aid,))
+                    conn.execute("UPDATE installed SET enabled=1 WHERE addonID=?",(aid,))
+                conn.execute("UPDATE installed SET enabled=0 WHERE addonID=?",(old_id,))
 
         progress.update(100, "Build verified.")
 
@@ -234,7 +263,7 @@ exit /b 1
         "VELNORA_BACKUP": str(backup)
     })
     with launch_log.open("w", encoding="utf-8") as output:
-        output.write("Starting batch installer 1.2.2\n")
+        output.write("Starting batch installer 1.3.0\n")
         output.flush()
         process = subprocess.Popen(
             [os.environ["ComSpec"], "/d", "/c", str(installer)],
