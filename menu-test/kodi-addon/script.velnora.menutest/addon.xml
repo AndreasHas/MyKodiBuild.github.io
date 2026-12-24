@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="script.velnora.menutest" name="Velnora Menu Test" version="1.0.0" provider-name="Velnora">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.python.script" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Test the new native Velnora home menu</summary>
+    <description lang="en_GB">Create a separate Windows Kodi test copy, preserve the original, and switch between them safely. Requires the existing Aeon Nox: SiLVO setup.</description>
+    <platform>windows</platform>
+    <license>MIT</license>
+  </extension>
+</addon>

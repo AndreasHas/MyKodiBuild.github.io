@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<favourites>
+  <favourite name="Bee" thumb="special://home/addons/plugin.video.playlistbee/icon.png">ActivateWindow(Videos,"plugin://plugin.video.playlistbee/",return)</favourite>
+  <favourite name="Griffin TV" thumb="special://home/addons/plugin.video.griffin.TV.mac/icon.png">ActivateWindow(Videos,"plugin://plugin.video.griffin.TV.mac/",return)</favourite>
+</favourites>

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<shortcuts>
+  <shortcut>
+    <defaultID />
+    <label>Greek TV</label>
+    <label2>Custom item</label2>
+    <icon>DefaultShortcut.png</icon>
+    <thumb />
+    <action>ActivateWindow(Programs,"plugin://plugin.program.super.favourites/?label=Greek+TV&amp;mode=400&amp;path=special%3A%2F%2Fprofile%2Faddon_data%2Fplugin.program.super.favourites%2FSuper+Favourites%2FVelnora+Menu+Test%2FTV%2FGreek+TV",return)</action>
+  </shortcut>
+  <shortcut>
+    <defaultID />
+    <label>Albanian TV</label>
+    <label2>Custom item</label2>
+    <icon>DefaultShortcut.png</icon>
+    <thumb />
+    <action>ActivateWindow(Programs,"plugin://plugin.program.super.favourites/?label=Albanian+TV&amp;mode=400&amp;path=special%3A%2F%2Fprofile%2Faddon_data%2Fplugin.program.super.favourites%2FSuper+Favourites%2FVelnora+Menu+Test%2FTV%2FAlbanian+TV",return)</action>
+  </shortcut>
+  <shortcut>
+    <defaultID />
+    <label>Greek Free TV</label>
+    <label2>Custom item</label2>
+    <icon>DefaultShortcut.png</icon>
+    <thumb />
+    <action>ActivateWindow(Programs,"plugin://plugin.program.super.favourites/?label=Greek+Free+TV&amp;mode=400&amp;path=special%3A%2F%2Fprofile%2Faddon_data%2Fplugin.program.super.favourites%2FSuper+Favourites%2FVelnora+Menu+Test%2FTV%2FGreek+Free+TV",return)</action>
+  </shortcut>
+  <shortcut>
+    <defaultID />
+    <label>Albanian Free TV</label>
+    <label2>Custom item</label2>
+    <icon>DefaultShortcut.png</icon>
+    <thumb />
+    <action>ActivateWindow(Programs,"plugin://plugin.program.super.favourites/?label=Albanian+Free+TV&amp;mode=400&amp;path=special%3A%2F%2Fprofile%2Faddon_data%2Fplugin.program.super.favourites%2FSuper+Favourites%2FVelnora+Menu+Test%2FTV%2FAlbanian+Free+TV",return)</action>
+  </shortcut>
+</shortcuts>

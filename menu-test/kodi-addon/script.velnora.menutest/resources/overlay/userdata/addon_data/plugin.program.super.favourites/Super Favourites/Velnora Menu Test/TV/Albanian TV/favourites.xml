@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<favourites>
+  <favourite name="RomyLive+" thumb="special://home/addons/plugin.video.RomyLive/icon.png">ActivateWindow(Videos,"plugin://plugin.video.RomyLive/",return)</favourite>
+  <favourite name="Bee" thumb="special://home/addons/plugin.video.playlistbee/icon.png">ActivateWindow(Videos,"plugin://plugin.video.playlistbee/",return)</favourite>
+  <favourite name="Griffin TV" thumb="special://home/addons/plugin.video.griffin.TV.mac/icon.png">ActivateWindow(Videos,"plugin://plugin.video.griffin.TV.mac/",return)</favourite>
+  <favourite name="OnTV" thumb="special://home/addons/plugin.video.ontv/icon.png">ActivateWindow(Videos,"plugin://plugin.video.ontv/",return)</favourite>
+  <favourite name="VAVOO Live 2" thumb="special://home/addons/plugin.video.vav/icon.png">ActivateWindow(Videos,"plugin://plugin.video.vav/",return)</favourite>
+  <favourite name="VAVOO.TO" thumb="special://home/addons/plugin.video.vavooto/icon.png">ActivateWindow(Videos,"plugin://plugin.video.vavooto/",return)</favourite>
+</favourites>

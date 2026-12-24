@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<shortcuts>
+  <shortcut>
+    <defaultID />
+    <label>Atlas - Greek subtitles / dubbing</label>
+    <label2>Custom item</label2>
+    <icon>special://home/addons/plugin.video.atlas/icon.png</icon>
+    <thumb />
+    <action>ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</action>
+  </shortcut>
+</shortcuts>
