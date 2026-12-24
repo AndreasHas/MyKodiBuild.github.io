@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<shortcuts>
+  <shortcut>
+    <defaultID />
+    <label>CartoonsGR</label>
+    <label2>Custom item</label2>
+    <icon>special://home/addons/plugin.video.cartoonsgr/icon.png</icon>
+    <thumb />
+    <action>ActivateWindow(Videos,"plugin://plugin.video.cartoonsgr/",return)</action>
+  </shortcut>
+</shortcuts>

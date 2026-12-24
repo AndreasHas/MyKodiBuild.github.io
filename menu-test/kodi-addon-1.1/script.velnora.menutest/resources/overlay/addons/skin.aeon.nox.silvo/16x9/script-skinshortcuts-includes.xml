@@ -1,0 +1,1738 @@
+<?xml version='1.0' encoding='utf-8'?>
+<includes>
+  <include name="skinshortcuts-mainmenu">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <label>TV</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick condition="String.IsEqual(ListItem.Property(path),ActivateWindow(1129))">SetProperty(CustomSelect,search,Home)</onclick>
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="submenuVisibility">tv</property>
+      <property name="hasSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <label>MOVIES</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.atlas/icon.png</icon>
+      <thumb />
+      <onclick condition="String.IsEqual(ListItem.Property(path),ActivateWindow(1129))">SetProperty(CustomSelect,search,Home)</onclick>
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="submenuVisibility">movies</property>
+      <property name="hasSubmenu">True</property>
+    </item>
+    <item id="3">
+      <property name="id">$NUMBER[3]</property>
+      <label>SERIES</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.atlas/icon.png</icon>
+      <thumb />
+      <onclick condition="String.IsEqual(ListItem.Property(path),ActivateWindow(1129))">SetProperty(CustomSelect,search,Home)</onclick>
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="submenuVisibility">series</property>
+      <property name="hasSubmenu">True</property>
+    </item>
+    <item id="4">
+      <property name="id">$NUMBER[4]</property>
+      <label>KIDS</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.cartoonsgr/icon.png</icon>
+      <thumb />
+      <onclick condition="String.IsEqual(ListItem.Property(path),ActivateWindow(1129))">SetProperty(CustomSelect,search,Home)</onclick>
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.cartoonsgr/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.cartoonsgr/",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="submenuVisibility">kids</property>
+      <property name="hasSubmenu">True</property>
+    </item>
+    <item id="5">
+      <property name="id">$NUMBER[5]</property>
+      <label>SPORTS</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.sporthdme/icon.png</icon>
+      <thumb />
+      <onclick condition="String.IsEqual(ListItem.Property(path),ActivateWindow(1129))">SetProperty(CustomSelect,search,Home)</onclick>
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.sporthdme/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.sporthdme/",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="submenuVisibility">sports</property>
+      <property name="hasSubmenu">True</property>
+    </item>
+    <item id="6">
+      <property name="id">$NUMBER[6]</property>
+      <label>$LOCALIZE[1036]</label>
+      <label2>Custom item</label2>
+      <icon>special://skin/extras/icons/Favorites.png</icon>
+      <thumb />
+      <onclick condition="String.IsEqual(ListItem.Property(path),ActivateWindow(1129))">SetProperty(CustomSelect,search,Home)</onclick>
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="submenuVisibility">num-1036</property>
+      <property name="hasSubmenu">True</property>
+    </item>
+    <item id="7">
+      <property name="id">$NUMBER[7]</property>
+      <label>$LOCALIZE[13000]</label>
+      <label2 />
+      <icon>special://skin/extras/icons/DefaultAddonService.png</icon>
+      <thumb />
+      <onclick condition="String.IsEqual(ListItem.Property(path),ActivateWindow(1129))">SetProperty(CustomSelect,search,Home)</onclick>
+      <onclick>ActivateWindow(Settings)</onclick>
+      <property name="path">ActivateWindow(Settings)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="submenuVisibility">num-13000</property>
+      <property name="hasSubmenu">True</property>
+    </item>
+    <item id="8">
+      <property name="id">$NUMBER[8]</property>
+      <label>$LOCALIZE[31958]</label>
+      <label2 />
+      <icon>special://skin/extras/icons/Disc.png</icon>
+      <thumb />
+      <visible>System.HasMediaDVD</visible>
+      <onclick condition="String.IsEqual(ListItem.Property(path),ActivateWindow(1129))">SetProperty(CustomSelect,search,Home)</onclick>
+      <onclick>PlayDisc</onclick>
+      <property name="path">PlayDisc</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="submenuVisibility">num-31958</property>
+      <property name="hasSubmenu">True</property>
+    </item>
+    <item id="9">
+      <property name="id">$NUMBER[9]</property>
+      <label>$LOCALIZE[33060]</label>
+      <label2 />
+      <icon>special://skin/extras/icons/power.png</icon>
+      <thumb />
+      <onclick condition="String.IsEqual(ListItem.Property(path),ActivateWindow(1129))">SetProperty(CustomSelect,search,Home)</onclick>
+      <onclick>ActivateWindow(shutdownmenu)</onclick>
+      <property name="path">ActivateWindow(shutdownmenu)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="submenuVisibility">num-33060</property>
+      <property name="hasSubmenu">True</property>
+    </item>
+  </include>
+  <include />
+  <include name="skinshortcuts-submenu">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">1</property>
+      <label>Greek TV</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=greek",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=greek",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),tv)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">1</property>
+      <label>Albanian TV</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=albanian",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=albanian",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),tv)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="3">
+      <property name="id">$NUMBER[3]</property>
+      <property name="mainmenuid">1</property>
+      <label>Greek Free TV</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=greek-free",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=greek-free",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),tv)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="4">
+      <property name="id">$NUMBER[4]</property>
+      <property name="mainmenuid">1</property>
+      <label>Albanian Free TV</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=albanian-free",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=albanian-free",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),tv)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">2</property>
+      <label>Atlas - Greek subtitles / dubbing</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.atlas/icon.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),movies)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">3</property>
+      <label>Atlas - Greek subtitles / dubbing</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.atlas/icon.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),series)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">4</property>
+      <label>CartoonsGR</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.cartoonsgr/icon.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.cartoonsgr/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.cartoonsgr/",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),kids)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">5</property>
+      <label>SportHD - choose live events</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.sporthdme/icon.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.sporthdme/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.sporthdme/",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),sports)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[130]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(SystemInfo)</onclick>
+      <property name="path">ActivateWindow(SystemInfo)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-13000)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[33060]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(shutdownmenu)</onclick>
+      <property name="path">ActivateWindow(shutdownmenu)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-13000)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="3">
+      <property name="id">$NUMBER[3]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[20077]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(SkinSettings)</onclick>
+      <property name="path">ActivateWindow(SkinSettings)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-13000)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="4">
+      <property name="id">$NUMBER[4]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[7]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(FileManager)</onclick>
+      <property name="path">ActivateWindow(FileManager)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-13000)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="5">
+      <property name="id">$NUMBER[5]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[13200]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Profiles)</onclick>
+      <property name="path">ActivateWindow(Profiles)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-13000)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="6">
+      <property name="id">$NUMBER[6]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[31159]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[system.getbool(eventlog.enabled)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-13000)</visible>
+      <onclick>ActivateWindow(Eventlog)</onclick>
+      <property name="path">ActivateWindow(Eventlog)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">8</property>
+      <label>$LOCALIZE[31485]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>EjectTray()</onclick>
+      <property name="path">EjectTray()</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-31958)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">8</property>
+      <label>$LOCALIZE[600]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.HasMediaAudioCD] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-31958)</visible>
+      <onclick>RipCD</onclick>
+      <property name="path">RipCD</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13016]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.CanPowerDown] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-33060)</visible>
+      <onclick>Powerdown()</onclick>
+      <property name="path">Powerdown()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13013]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.CanReboot] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-33060)</visible>
+      <onclick>Reset()</onclick>
+      <property name="path">Reset()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="3">
+      <property name="id">$NUMBER[3]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13011]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.CanSuspend] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-33060)</visible>
+      <onclick>Suspend()</onclick>
+      <property name="path">Suspend()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="4">
+      <property name="id">$NUMBER[4]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13010]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.CanHibernate] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-33060)</visible>
+      <onclick>Hibernate()</onclick>
+      <property name="path">Hibernate()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="5">
+      <property name="id">$NUMBER[5]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20126]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[[System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)] + System.Loggedon] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-33060)</visible>
+      <onclick>System.LogOff</onclick>
+      <property name="path">System.LogOff</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="6">
+      <property name="id">$NUMBER[6]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13009]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.ShowExitButton] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-33060)</visible>
+      <onclick>Quit()</onclick>
+      <property name="path">Quit()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">6</property>
+      <label>Albanian channels</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=albanian-tv",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=albanian-tv",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-1036)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">6</property>
+      <label>Greek channels</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=greek-tv",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=greek-tv",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-1036)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="3">
+      <property name="id">$NUMBER[3]</property>
+      <property name="mainmenuid">6</property>
+      <label>Movies</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=movies",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=movies",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-1036)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="4">
+      <property name="id">$NUMBER[4]</property>
+      <property name="mainmenuid">6</property>
+      <label>Series</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=series",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=series",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-1036)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="5">
+      <property name="id">$NUMBER[5]</property>
+      <property name="mainmenuid">6</property>
+      <label>Kids movies</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=kids",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=kids",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-1036)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="6">
+      <property name="id">$NUMBER[6]</property>
+      <property name="mainmenuid">6</property>
+      <label>Existing Kodi favourites</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(favouritesbrowser)</onclick>
+      <property name="path">ActivateWindow(favouritesbrowser)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Container(9000).ListItem.Property(submenuVisibility),num-1036)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include />
+  <include name="skinshortcuts-submenu-1" />
+  <include />
+  <include name="skinshortcuts-submenu-2" />
+  <include name="skinshortcuts-group-tv">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">1</property>
+      <label>Greek TV</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=greek",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=greek",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">1</property>
+      <label>Albanian TV</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=albanian",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=albanian",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="3">
+      <property name="id">$NUMBER[3]</property>
+      <property name="mainmenuid">1</property>
+      <label>Greek Free TV</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=greek-free",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=greek-free",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="4">
+      <property name="id">$NUMBER[4]</property>
+      <property name="mainmenuid">1</property>
+      <label>Albanian Free TV</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=albanian-free",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=albanian-free",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-alt-tv">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">1</property>
+      <label>Greek TV</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=greek",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=greek",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),tv)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">1</property>
+      <label>Albanian TV</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=albanian",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=albanian",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),tv)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="3">
+      <property name="id">$NUMBER[3]</property>
+      <property name="mainmenuid">1</property>
+      <label>Greek Free TV</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=greek-free",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=greek-free",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),tv)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="4">
+      <property name="id">$NUMBER[4]</property>
+      <property name="mainmenuid">1</property>
+      <label>Albanian Free TV</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=albanian-free",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=albanian-free",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),tv)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-tv-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-tv-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-tv-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-tv-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-movies">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">2</property>
+      <label>Atlas - Greek subtitles / dubbing</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.atlas/icon.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-alt-movies">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">2</property>
+      <label>Atlas - Greek subtitles / dubbing</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.atlas/icon.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),movies)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-movies-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-movies-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-movies-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-movies-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-kids">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">4</property>
+      <label>CartoonsGR</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.cartoonsgr/icon.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.cartoonsgr/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.cartoonsgr/",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-alt-kids">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">4</property>
+      <label>CartoonsGR</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.cartoonsgr/icon.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.cartoonsgr/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.cartoonsgr/",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),kids)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-kids-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-kids-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-kids-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-kids-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-num-1036">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">6</property>
+      <label>Albanian channels</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=albanian-tv",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=albanian-tv",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">6</property>
+      <label>Greek channels</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=greek-tv",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=greek-tv",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="3">
+      <property name="id">$NUMBER[3]</property>
+      <property name="mainmenuid">6</property>
+      <label>Movies</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=movies",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=movies",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="4">
+      <property name="id">$NUMBER[4]</property>
+      <property name="mainmenuid">6</property>
+      <label>Series</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=series",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=series",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="5">
+      <property name="id">$NUMBER[5]</property>
+      <property name="mainmenuid">6</property>
+      <label>Kids movies</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=kids",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=kids",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="6">
+      <property name="id">$NUMBER[6]</property>
+      <property name="mainmenuid">6</property>
+      <label>Existing Kodi favourites</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(favouritesbrowser)</onclick>
+      <property name="path">ActivateWindow(favouritesbrowser)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-alt-num-1036">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">6</property>
+      <label>Albanian channels</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=albanian-tv",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=albanian-tv",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),num-1036)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">6</property>
+      <label>Greek channels</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=greek-tv",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=greek-tv",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),num-1036)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="3">
+      <property name="id">$NUMBER[3]</property>
+      <property name="mainmenuid">6</property>
+      <label>Movies</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=movies",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=movies",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),num-1036)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="4">
+      <property name="id">$NUMBER[4]</property>
+      <property name="mainmenuid">6</property>
+      <label>Series</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=series",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=series",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),num-1036)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="5">
+      <property name="id">$NUMBER[5]</property>
+      <property name="mainmenuid">6</property>
+      <label>Kids movies</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=kids",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=kids",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),num-1036)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="6">
+      <property name="id">$NUMBER[6]</property>
+      <property name="mainmenuid">6</property>
+      <label>Existing Kodi favourites</label>
+      <label2>Custom item</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(favouritesbrowser)</onclick>
+      <property name="path">ActivateWindow(favouritesbrowser)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),num-1036)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-num-1036-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-num-1036-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-num-1036-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-num-1036-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-num-13000">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[130]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(SystemInfo)</onclick>
+      <property name="path">ActivateWindow(SystemInfo)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[33060]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(shutdownmenu)</onclick>
+      <property name="path">ActivateWindow(shutdownmenu)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="3">
+      <property name="id">$NUMBER[3]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[20077]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(SkinSettings)</onclick>
+      <property name="path">ActivateWindow(SkinSettings)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="4">
+      <property name="id">$NUMBER[4]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[7]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(FileManager)</onclick>
+      <property name="path">ActivateWindow(FileManager)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="5">
+      <property name="id">$NUMBER[5]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[13200]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Profiles)</onclick>
+      <property name="path">ActivateWindow(Profiles)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="6">
+      <property name="id">$NUMBER[6]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[31159]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>system.getbool(eventlog.enabled)</visible>
+      <onclick>ActivateWindow(Eventlog)</onclick>
+      <property name="path">ActivateWindow(Eventlog)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-alt-num-13000">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[130]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(SystemInfo)</onclick>
+      <property name="path">ActivateWindow(SystemInfo)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),num-13000)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[33060]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(shutdownmenu)</onclick>
+      <property name="path">ActivateWindow(shutdownmenu)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),num-13000)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="3">
+      <property name="id">$NUMBER[3]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[20077]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(SkinSettings)</onclick>
+      <property name="path">ActivateWindow(SkinSettings)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),num-13000)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="4">
+      <property name="id">$NUMBER[4]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[7]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(FileManager)</onclick>
+      <property name="path">ActivateWindow(FileManager)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),num-13000)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="5">
+      <property name="id">$NUMBER[5]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[13200]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Profiles)</onclick>
+      <property name="path">ActivateWindow(Profiles)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),num-13000)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="6">
+      <property name="id">$NUMBER[6]</property>
+      <property name="mainmenuid">7</property>
+      <label>$LOCALIZE[31159]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[system.getbool(eventlog.enabled)] + String.IsEqual(Window(10000).Property(submenuVisibility),num-13000)</visible>
+      <onclick>ActivateWindow(Eventlog)</onclick>
+      <property name="path">ActivateWindow(Eventlog)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-num-13000-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-num-13000-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-num-13000-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-num-13000-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-num-31958">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">8</property>
+      <label>$LOCALIZE[31485]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>EjectTray()</onclick>
+      <property name="path">EjectTray()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">8</property>
+      <label>$LOCALIZE[600]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>System.HasMediaAudioCD</visible>
+      <onclick>RipCD</onclick>
+      <property name="path">RipCD</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-alt-num-31958">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">8</property>
+      <label>$LOCALIZE[31485]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>EjectTray()</onclick>
+      <property name="path">EjectTray()</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),num-31958)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">8</property>
+      <label>$LOCALIZE[600]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.HasMediaAudioCD] + String.IsEqual(Window(10000).Property(submenuVisibility),num-31958)</visible>
+      <onclick>RipCD</onclick>
+      <property name="path">RipCD</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-num-31958-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-num-31958-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-num-31958-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-num-31958-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-num-33060">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13016]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>System.CanPowerDown</visible>
+      <onclick>Powerdown()</onclick>
+      <property name="path">Powerdown()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13013]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>System.CanReboot</visible>
+      <onclick>Reset()</onclick>
+      <property name="path">Reset()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="3">
+      <property name="id">$NUMBER[3]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13011]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>System.CanSuspend</visible>
+      <onclick>Suspend()</onclick>
+      <property name="path">Suspend()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="4">
+      <property name="id">$NUMBER[4]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13010]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>System.CanHibernate</visible>
+      <onclick>Hibernate()</onclick>
+      <property name="path">Hibernate()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="5">
+      <property name="id">$NUMBER[5]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20126]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)] + System.Loggedon</visible>
+      <onclick>System.LogOff</onclick>
+      <property name="path">System.LogOff</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="6">
+      <property name="id">$NUMBER[6]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13009]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>System.ShowExitButton</visible>
+      <onclick>Quit()</onclick>
+      <property name="path">Quit()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-alt-num-33060">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13016]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.CanPowerDown] + String.IsEqual(Window(10000).Property(submenuVisibility),num-33060)</visible>
+      <onclick>Powerdown()</onclick>
+      <property name="path">Powerdown()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13013]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.CanReboot] + String.IsEqual(Window(10000).Property(submenuVisibility),num-33060)</visible>
+      <onclick>Reset()</onclick>
+      <property name="path">Reset()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="3">
+      <property name="id">$NUMBER[3]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13011]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.CanSuspend] + String.IsEqual(Window(10000).Property(submenuVisibility),num-33060)</visible>
+      <onclick>Suspend()</onclick>
+      <property name="path">Suspend()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="4">
+      <property name="id">$NUMBER[4]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13010]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.CanHibernate] + String.IsEqual(Window(10000).Property(submenuVisibility),num-33060)</visible>
+      <onclick>Hibernate()</onclick>
+      <property name="path">Hibernate()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="5">
+      <property name="id">$NUMBER[5]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20126]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[[System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)] + System.Loggedon] + String.IsEqual(Window(10000).Property(submenuVisibility),num-33060)</visible>
+      <onclick>System.LogOff</onclick>
+      <property name="path">System.LogOff</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="6">
+      <property name="id">$NUMBER[6]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13009]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.ShowExitButton] + String.IsEqual(Window(10000).Property(submenuVisibility),num-33060)</visible>
+      <onclick>Quit()</onclick>
+      <property name="path">Quit()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-num-33060-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-num-33060-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-num-33060-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-num-33060-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-buttonmenu">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13012]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>System.ShowExitButton</visible>
+      <onclick>Quit()</onclick>
+      <property name="path">Quit()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13016]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>System.CanPowerDown</visible>
+      <onclick>Powerdown()</onclick>
+      <property name="path">Powerdown()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="3">
+      <property name="id">$NUMBER[3]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20150]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>!System.HasAlarm(shutdowntimer) + [System.CanPowerDown | System.CanSuspend | System.CanHibernate]</visible>
+      <onclick>AlarmClock(shutdowntimer,Shutdown())</onclick>
+      <property name="path">AlarmClock(shutdowntimer,Shutdown())</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="4">
+      <property name="id">$NUMBER[4]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20151]</label>
+      <label2>$INFO[System.Alarmpos, (,)]</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>System.HasAlarm(shutdowntimer)</visible>
+      <onclick>CancelAlarm(shutdowntimer)</onclick>
+      <property name="path">CancelAlarm(shutdowntimer)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="5">
+      <property name="id">$NUMBER[5]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13011]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>System.CanSuspend</visible>
+      <onclick>Suspend()</onclick>
+      <property name="path">Suspend()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="6">
+      <property name="id">$NUMBER[6]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13010]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>System.CanHibernate</visible>
+      <onclick>Hibernate()</onclick>
+      <property name="path">Hibernate()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="7">
+      <property name="id">$NUMBER[7]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[31576]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>System.Platform.Linux</visible>
+      <onclick>System.ExecWait("/usr/sbin/rebootfromnand")</onclick>
+      <property name="path">System.ExecWait("/usr/sbin/rebootfromnand")</property>
+      <onclick>Reboot()</onclick>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="8">
+      <property name="id">$NUMBER[8]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13013]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>System.CanReboot</visible>
+      <onclick>Reset()</onclick>
+      <property name="path">Reset()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="9">
+      <property name="id">$NUMBER[9]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20126]</label>
+      <label2>$INFO[system.profilename]</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)] + System.Loggedon</visible>
+      <onclick>System.LogOff</onclick>
+      <property name="path">System.LogOff</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="10">
+      <property name="id">$NUMBER[10]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20046]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.HasLocks] + [System.IsMaster]</visible>
+      <onclick>Mastermode</onclick>
+      <property name="path">Mastermode</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="11">
+      <property name="id">$NUMBER[11]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20045]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.HasLocks] + [!System.IsMaster]</visible>
+      <onclick>Mastermode</onclick>
+      <property name="path">Mastermode</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="12">
+      <property name="id">$NUMBER[12]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13017]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>System.HasShutdown +!System.IsInhibit</visible>
+      <onclick>InhibitIdleShutdown(true)</onclick>
+      <property name="path">InhibitIdleShutdown(true)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="13">
+      <property name="id">$NUMBER[13]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13018]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>System.HasShutdown + System.IsInhibit</visible>
+      <onclick>InhibitIdleShutdown(false)</onclick>
+      <property name="path">InhibitIdleShutdown(false)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="14">
+      <property name="id">$NUMBER[14]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[1036]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>Dialog.Close(all,true)</onclick>
+      <property name="path">Dialog.Close(all,true)</property>
+      <onclick>ActivateWindow(favouritesbrowser)</onclick>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="15">
+      <property name="id">$NUMBER[15]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20183]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ReloadSkin()</onclick>
+      <property name="path">ReloadSkin()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="16">
+      <property name="id">$NUMBER[16]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20077]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>Dialog.Close(all,true)</onclick>
+      <property name="path">Dialog.Close(all,true)</property>
+      <onclick>ActivateWindow(skinsettings)</onclick>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-alt-buttonmenu">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13012]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.ShowExitButton] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <onclick>Quit()</onclick>
+      <property name="path">Quit()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="2">
+      <property name="id">$NUMBER[2]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13016]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.CanPowerDown] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <onclick>Powerdown()</onclick>
+      <property name="path">Powerdown()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="3">
+      <property name="id">$NUMBER[3]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20150]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[!System.HasAlarm(shutdowntimer) + [System.CanPowerDown | System.CanSuspend | System.CanHibernate]] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <onclick>AlarmClock(shutdowntimer,Shutdown())</onclick>
+      <property name="path">AlarmClock(shutdowntimer,Shutdown())</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="4">
+      <property name="id">$NUMBER[4]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20151]</label>
+      <label2>$INFO[System.Alarmpos, (,)]</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.HasAlarm(shutdowntimer)] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <onclick>CancelAlarm(shutdowntimer)</onclick>
+      <property name="path">CancelAlarm(shutdowntimer)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="5">
+      <property name="id">$NUMBER[5]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13011]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.CanSuspend] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <onclick>Suspend()</onclick>
+      <property name="path">Suspend()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="6">
+      <property name="id">$NUMBER[6]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13010]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.CanHibernate] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <onclick>Hibernate()</onclick>
+      <property name="path">Hibernate()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="7">
+      <property name="id">$NUMBER[7]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[31576]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.Platform.Linux] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <onclick>System.ExecWait("/usr/sbin/rebootfromnand")</onclick>
+      <property name="path">System.ExecWait("/usr/sbin/rebootfromnand")</property>
+      <onclick>Reboot()</onclick>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="8">
+      <property name="id">$NUMBER[8]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13013]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.CanReboot] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <onclick>Reset()</onclick>
+      <property name="path">Reset()</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="9">
+      <property name="id">$NUMBER[9]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20126]</label>
+      <label2>$INFO[system.profilename]</label2>
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[[System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)] + System.Loggedon] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <onclick>System.LogOff</onclick>
+      <property name="path">System.LogOff</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="10">
+      <property name="id">$NUMBER[10]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20046]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[[System.HasLocks] + [System.IsMaster]] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <onclick>Mastermode</onclick>
+      <property name="path">Mastermode</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="11">
+      <property name="id">$NUMBER[11]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20045]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[[System.HasLocks] + [!System.IsMaster]] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <onclick>Mastermode</onclick>
+      <property name="path">Mastermode</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="12">
+      <property name="id">$NUMBER[12]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13017]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.HasShutdown +!System.IsInhibit] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <onclick>InhibitIdleShutdown(true)</onclick>
+      <property name="path">InhibitIdleShutdown(true)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="13">
+      <property name="id">$NUMBER[13]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[13018]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <visible>[System.HasShutdown + System.IsInhibit] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <onclick>InhibitIdleShutdown(false)</onclick>
+      <property name="path">InhibitIdleShutdown(false)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="14">
+      <property name="id">$NUMBER[14]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[1036]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>Dialog.Close(all,true)</onclick>
+      <property name="path">Dialog.Close(all,true)</property>
+      <onclick>ActivateWindow(favouritesbrowser)</onclick>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="15">
+      <property name="id">$NUMBER[15]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20183]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>ReloadSkin()</onclick>
+      <property name="path">ReloadSkin()</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+    <item id="16">
+      <property name="id">$NUMBER[16]</property>
+      <property name="mainmenuid">9</property>
+      <label>$LOCALIZE[20077]</label>
+      <label2 />
+      <icon>DefaultShortcut.png</icon>
+      <thumb />
+      <onclick>Dialog.Close(all,true)</onclick>
+      <property name="path">Dialog.Close(all,true)</property>
+      <onclick>ActivateWindow(skinsettings)</onclick>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),buttonmenu)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-buttonmenu-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-buttonmenu-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-buttonmenu-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-buttonmenu-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-series">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">3</property>
+      <label>Atlas - Greek subtitles / dubbing</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.atlas/icon.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-series-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-series-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-series">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">3</property>
+      <label>Atlas - Greek subtitles / dubbing</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.atlas/icon.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.atlas/",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),series)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-alt-series-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-series-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-sports">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">5</property>
+      <label>SportHD - choose live events</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.sporthdme/icon.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.sporthdme/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.sporthdme/",return)</property>
+      <visible>String.IsEqual(System.ProfileName,Master user)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-sports-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-sports-2">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-sports">
+    <item id="1">
+      <property name="id">$NUMBER[1]</property>
+      <property name="mainmenuid">5</property>
+      <label>SportHD - choose live events</label>
+      <label2>Custom item</label2>
+      <icon>special://home/addons/plugin.video.sporthdme/icon.png</icon>
+      <thumb />
+      <onclick>ActivateWindow(Videos,"plugin://plugin.video.sporthdme/",return)</onclick>
+      <property name="path">ActivateWindow(Videos,"plugin://plugin.video.sporthdme/",return)</property>
+      <visible>[String.IsEqual(System.ProfileName,Master user)] + String.IsEqual(Window(10000).Property(submenuVisibility),sports)</visible>
+      <property name="isSubmenu">True</property>
+    </item>
+  </include>
+  <include name="skinshortcuts-group-alt-sports-1">
+    <description>No items</description>
+  </include>
+  <include name="skinshortcuts-group-alt-sports-2">
+    <description>No items</description>
+  </include>
+</includes>

@@ -1,0 +1,112 @@
+{
+  "greek": {
+    "label": "Greek TV",
+    "entries": [
+      {
+        "label": "Bee",
+        "url": "plugin://plugin.video.playlistbee/",
+        "thumb": "special://home/addons/plugin.video.playlistbee/icon.png"
+      },
+      {
+        "label": "Griffin TV",
+        "url": "plugin://plugin.video.griffin.TV.mac/",
+        "thumb": "special://home/addons/plugin.video.griffin.TV.mac/icon.png"
+      }
+    ]
+  },
+  "albanian": {
+    "label": "Albanian TV",
+    "entries": [
+      {
+        "label": "RomyLive+",
+        "url": "plugin://plugin.video.RomyLive/",
+        "thumb": "special://home/addons/plugin.video.RomyLive/icon.png"
+      },
+      {
+        "label": "Bee",
+        "url": "plugin://plugin.video.playlistbee/",
+        "thumb": "special://home/addons/plugin.video.playlistbee/icon.png"
+      },
+      {
+        "label": "Griffin TV",
+        "url": "plugin://plugin.video.griffin.TV.mac/",
+        "thumb": "special://home/addons/plugin.video.griffin.TV.mac/icon.png"
+      },
+      {
+        "label": "OnTV",
+        "url": "plugin://plugin.video.ontv/",
+        "thumb": "special://home/addons/plugin.video.ontv/icon.png"
+      },
+      {
+        "label": "VAVOO Live 2",
+        "url": "plugin://plugin.video.vav/",
+        "thumb": "special://home/addons/plugin.video.vav/icon.png"
+      },
+      {
+        "label": "VAVOO.TO",
+        "url": "plugin://plugin.video.vavooto/",
+        "thumb": "special://home/addons/plugin.video.vavooto/icon.png"
+      }
+    ]
+  },
+  "greek-free": {
+    "label": "Greek Free TV",
+    "entries": [
+      {
+        "label": "AliveGR - Live TV",
+        "url": "plugin://plugin.video.alivegr/?action=live_tv",
+        "thumb": "special://home/addons/plugin.video.alivegr/icon.png"
+      },
+      {
+        "label": "ALPHA Player",
+        "url": "plugin://plugin.video.alphatv.gr/",
+        "thumb": "special://home/addons/plugin.video.alphatv.gr/icon.png"
+      },
+      {
+        "label": "ANT1 - Live",
+        "url": "plugin://plugin.video.antenna.gr/?action=live",
+        "thumb": "special://home/addons/plugin.video.antenna.gr/icon.png"
+      },
+      {
+        "label": "ERTflix - Live",
+        "url": "plugin://plugin.video.ert.gr/?action=live",
+        "thumb": "special://home/addons/plugin.video.ert.gr/icon.png"
+      },
+      {
+        "label": "MEGA Player",
+        "url": "plugin://plugin.video.megatv.com/",
+        "thumb": "special://home/addons/plugin.video.megatv.com/icon.png"
+      },
+      {
+        "label": "SKAI Player",
+        "url": "plugin://plugin.video.skai.gr/",
+        "thumb": "special://home/addons/plugin.video.skai.gr/icon.png"
+      },
+      {
+        "label": "STAR Player",
+        "url": "plugin://plugin.video.star.gr/",
+        "thumb": "special://home/addons/plugin.video.star.gr/icon.png"
+      },
+      {
+        "label": "GreekTV by don24crk - Live TV",
+        "url": "plugin://plugin.video.GreekTV/?category=LiveTV",
+        "thumb": "special://home/addons/plugin.video.GreekTV/icon.png"
+      },
+      {
+        "label": "World Live TV - select country",
+        "url": "plugin://plugin.video.wltvhelper/worldtv",
+        "thumb": "special://home/addons/plugin.video.wltvhelper/icon.png"
+      }
+    ]
+  },
+  "albanian-free": {
+    "label": "Albanian Free TV",
+    "entries": [
+      {
+        "label": "World Live TV - select country",
+        "url": "plugin://plugin.video.wltvhelper/worldtv",
+        "thumb": "special://home/addons/plugin.video.wltvhelper/icon.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<shortcuts>
+  <shortcut>
+    <defaultID />
+    <label>Greek TV</label>
+    <label2>Custom item</label2>
+    <icon>DefaultShortcut.png</icon>
+    <thumb />
+    <action>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=greek",return)</action>
+  </shortcut>
+  <shortcut>
+    <defaultID />
+    <label>Albanian TV</label>
+    <label2>Custom item</label2>
+    <icon>DefaultShortcut.png</icon>
+    <thumb />
+    <action>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=albanian",return)</action>
+  </shortcut>
+  <shortcut>
+    <defaultID />
+    <label>Greek Free TV</label>
+    <label2>Custom item</label2>
+    <icon>DefaultShortcut.png</icon>
+    <thumb />
+    <action>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=greek-free",return)</action>
+  </shortcut>
+  <shortcut>
+    <defaultID />
+    <label>Albanian Free TV</label>
+    <label2>Custom item</label2>
+    <icon>DefaultShortcut.png</icon>
+    <thumb />
+    <action>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=tv-group&amp;group=albanian-free",return)</action>
+  </shortcut>
+</shortcuts>

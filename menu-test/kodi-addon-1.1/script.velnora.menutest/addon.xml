@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="script.velnora.menutest" name="Velnora Menu Test" version="1.1.0" provider-name="Velnora">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.python.script" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.python.pluginsource" library="directory.py">
+    <provides>video</provides>
+  </extension>
+  <extension point="kodi.context.item">
+    <menu id="kodi.core.main">
+      <item library="save_favourite.py">
+        <label>Add to Velnora favourites...</label>
+        <visible>!String.IsEqual(ListItem.Label,..) + !String.IsEmpty(ListItem.Label) + [!String.IsEmpty(ListItem.FolderPath) | !String.IsEmpty(ListItem.FileNameAndPath)] + !String.IsEqual(Container.PluginName,script.velnora.menutest)</visible>
+      </item>
+    </menu>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Test the new native Velnora home menu</summary>
+    <description lang="en_GB">Test the native home menu with direct TV browsing and five favourites lists. Keeps the original and the previous test copy. Requires the existing Aeon Nox: SiLVO setup.</description>
+    <platform>windows</platform>
+    <license>MIT</license>
+  </extension>
+</addon>
