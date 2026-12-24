@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<favourites>
+  <favourite name="AliveGR - Live TV" thumb="special://home/addons/plugin.video.alivegr/icon.png">ActivateWindow(Videos,"plugin://plugin.video.alivegr/?action=live_tv",return)</favourite>
+  <favourite name="ALPHA Player" thumb="special://home/addons/plugin.video.alphatv.gr/icon.png">ActivateWindow(Videos,"plugin://plugin.video.alphatv.gr/",return)</favourite>
+  <favourite name="ANT1 - Live" thumb="special://home/addons/plugin.video.antenna.gr/icon.png">ActivateWindow(Videos,"plugin://plugin.video.antenna.gr/?action=live",return)</favourite>
+  <favourite name="ERTflix - Live" thumb="special://home/addons/plugin.video.ert.gr/icon.png">ActivateWindow(Videos,"plugin://plugin.video.ert.gr/?action=live",return)</favourite>
+  <favourite name="MEGA Player" thumb="special://home/addons/plugin.video.megatv.com/icon.png">ActivateWindow(Videos,"plugin://plugin.video.megatv.com/",return)</favourite>
+  <favourite name="SKAI Player" thumb="special://home/addons/plugin.video.skai.gr/icon.png">ActivateWindow(Videos,"plugin://plugin.video.skai.gr/",return)</favourite>
+  <favourite name="STAR Player" thumb="special://home/addons/plugin.video.star.gr/icon.png">ActivateWindow(Videos,"plugin://plugin.video.star.gr/",return)</favourite>
+  <favourite name="GreekTV by don24crk - Live TV" thumb="special://home/addons/plugin.video.GreekTV/icon.png">ActivateWindow(Videos,"plugin://plugin.video.GreekTV/?category=LiveTV",return)</favourite>
+  <favourite name="World Live TV - select country" thumb="special://home/addons/plugin.video.wltvhelper/icon.png">ActivateWindow(Videos,"plugin://plugin.video.wltvhelper/worldtv",return)</favourite>
+</favourites>

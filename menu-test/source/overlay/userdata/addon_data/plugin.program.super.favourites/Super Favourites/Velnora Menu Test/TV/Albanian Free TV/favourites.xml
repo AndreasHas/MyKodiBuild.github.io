@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<favourites>
+  <favourite name="World Live TV - select country" thumb="special://home/addons/plugin.video.wltvhelper/icon.png">ActivateWindow(Videos,"plugin://plugin.video.wltvhelper/worldtv",return)</favourite>
+</favourites>
