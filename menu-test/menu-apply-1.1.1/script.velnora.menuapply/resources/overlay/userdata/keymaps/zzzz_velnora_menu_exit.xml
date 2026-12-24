@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<keymap>
+  <videos><keyboard><escape>ActivateWindow(Home)</escape></keyboard></videos>
+  <programs><keyboard><escape>ActivateWindow(Home)</escape></keyboard></programs>
+</keymap>

@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<shortcuts>
+  <shortcut>
+    <defaultID />
+    <label>Albanian channels</label>
+    <label2>Custom item</label2>
+    <icon>DefaultShortcut.png</icon>
+    <thumb />
+    <action>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=albanian-tv",return)</action>
+  </shortcut>
+  <shortcut>
+    <defaultID />
+    <label>Greek channels</label>
+    <label2>Custom item</label2>
+    <icon>DefaultShortcut.png</icon>
+    <thumb />
+    <action>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=greek-tv",return)</action>
+  </shortcut>
+  <shortcut>
+    <defaultID />
+    <label>Movies</label>
+    <label2>Custom item</label2>
+    <icon>DefaultShortcut.png</icon>
+    <thumb />
+    <action>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=movies",return)</action>
+  </shortcut>
+  <shortcut>
+    <defaultID />
+    <label>Series</label>
+    <label2>Custom item</label2>
+    <icon>DefaultShortcut.png</icon>
+    <thumb />
+    <action>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=series",return)</action>
+  </shortcut>
+  <shortcut>
+    <defaultID />
+    <label>Kids movies</label>
+    <label2>Custom item</label2>
+    <icon>DefaultShortcut.png</icon>
+    <thumb />
+    <action>ActivateWindow(Videos,"plugin://script.velnora.menutest/?view=favourites-list&amp;group=kids",return)</action>
+  </shortcut>
+  <shortcut>
+    <defaultID />
+    <label>Existing Kodi favourites</label>
+    <label2>Custom item</label2>
+    <icon>DefaultShortcut.png</icon>
+    <thumb />
+    <action>ActivateWindow(favouritesbrowser)</action>
+  </shortcut>
+</shortcuts>

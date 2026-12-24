@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="script.velnora.menuapply" name="Velnora Menu Apply" version="1.1.1" provider-name="Velnora">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+    <import addon="script.velnora.menutest" version="1.1.0"/>
+  </requires>
+  <extension point="xbmc.python.script" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Apply the Velnora native menu update 1.1.1</summary>
+    <description lang="en_GB">Installer-only program add-on for the already installed Velnora Menu Test 1.1.0 or later. Saves your original Kodi and current test folder before applying navigation and favourites changes.</description>
+    <platform>windows</platform>
+    <license>MIT</license>
+  </extension>
+</addon>
